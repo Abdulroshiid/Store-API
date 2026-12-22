@@ -6,6 +6,8 @@ const app = express();
 
 const connetDB = require("./db/connect");
 
+const productsRouter = require("./routes/route");
+
 const notFounMiddleware = require("./middleware/not-found");
 const errorMiddleware = require("./middleware/error-handler");
 
@@ -17,6 +19,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("<h1>Store API</h1><a href='api/v1/products'>Products route<a/>");
 });
+
+app.use("/api/v1/products");
 
 // Products routes
 
