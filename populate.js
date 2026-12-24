@@ -10,6 +10,8 @@ const start = async () => {
   try {
     await connectDB(process.env.MONGO_URI);
     console.log("Connected successfully!");
+    await models.deleteMany();
+    await models.create(jsonProducts);
   } catch (error) {
     console.log(error);
   }
