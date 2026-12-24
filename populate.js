@@ -1,7 +1,7 @@
 require("dotenv").config();
 
 const connectDB = require("./db/connect");
-const models = require("./models/models");
+const Products = require("./models/models");
 
 const jsonProducts = require("./products.json");
 
@@ -9,9 +9,9 @@ const start = async () => {
   // connectDB
   try {
     await connectDB(process.env.MONGO_URI);
+    await Products.deleteMany();
+    await Products.create(jsonProducts);
     console.log("Connected successfully!");
-    await models.deleteMany();
-    await models.create(jsonProducts);
   } catch (error) {
     console.log(error);
   }
