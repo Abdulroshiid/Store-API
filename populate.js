@@ -11,7 +11,7 @@ const start = async () => {
     await connectDB(process.env.MONGO_URI);
     await Products.deleteMany();
     await Products.create(jsonProducts);
-    console.log("Connected successfully!");
+    console.log("Your database have been connected successfully!");
   } catch (error) {
     console.log(error);
   }
