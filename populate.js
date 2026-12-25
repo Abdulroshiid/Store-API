@@ -12,8 +12,10 @@ const start = async () => {
     await models.deleteMany();
     await models.create(jsonProducts);
     console.log("Your database have been connected successfully!");
+    process.exit(0);
   } catch (error) {
     console.log(error);
+    process.exit(0);
   }
 };
 
