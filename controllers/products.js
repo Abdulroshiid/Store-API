@@ -1,10 +1,27 @@
+const Products = require("../models/models");
+
 const getAllProductsStatic = async (req, res) => {
-  throw new Error("Testing async errors");
-  res.status(200).json({ msg: "Get a single product" });
+  const products = await Products.find({});
+  res.status(200).json({ products });
 };
 
 const getAllProducts = async (req, res) => {
-  res.status(200).json({ msg: "Get all products from the database" });
+  const { featured, company, name } = req.query;
+
+  const queryObject = {};
+  if (featured) {
+    queryObject.featured = featured === "true" ? true : false;
+  }
+
+  if (company) {
+    queryObject.company = company;
+  }
+  if (name) {
+    queryObject.name = name;
+  }
+
+  const products = await Products.find(queryObject);
+  res.status(200).json({ products });
 };
 
 module.exports = { getAllProductsStatic, getAllProducts };
