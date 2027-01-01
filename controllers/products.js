@@ -31,9 +31,9 @@ const getAllProducts = async (req, res) => {
       "<": "$lt",
       "<=": "$lte",
     };
-    const regEx = /\b(<|>|>=|=|<|<=)\b/g;
+    const regularExpression = /\b(<|>|>=|=|<|<=)\b/g;
     let filters = numericFilters.replace(
-      regEx,
+      regularExpression,
       (match) => `-${operatorMap[match]}-`,
     );
     const options = ["price", "rating"];
